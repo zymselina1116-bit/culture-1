@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edo Period State Map — Fushikai</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- LEFT PANEL: Timeline & Controls -->
+        <aside class="left-panel">
+            <header class="panel-header">
+                <h1 class="title">江戸</h1>
+                <p class="subtitle">Edo Period</p>
+                <p class="year-display" id="yearDisplay">1603</p>
+            </header>
+
+            <div class="timeline-section">
+                <div class="timeline-container">
+                    <div class="timeline-track" id="timelineTrack">
+                        <!-- Milestone pins will be positioned absolutely -->
+                        <div class="milestone" data-year="1603" style="top: 1.1%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">1603</span>
+                            <span class="milestone-desc">Tokugawa begins</span>
+                        </div>
+                        <div class="milestone" data-year="1700" style="top: 37.3%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">1700</span>
+                            <span class="milestone-desc">City culture rises</span>
+                        </div>
+                        <div class="milestone" data-year="1780" style="top: 67.2%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">1780</span>
+                            <span class="milestone-desc">Tenmei famine</span>
+                        </div>
+                        <div class="milestone" data-year="1853" style="top: 94.4%;">
+                            <span class="milestone-dot"></span>
+                            <span class="milestone-label">1853</span>
+                            <span class="milestone-desc">Black Ships</span>
+                        </div>
+                    </div>
+                    <input
+                        type="range"
+                        id="timelineSlider"
+                        class="timeline-slider"
+                        min="1600"
+                        max="1868"
+                        value="1603"
+                        orient="vertical"
+                    >
+                    <div class="timeline-labels">
+                        <span class="timeline-label timeline-label-start">1600</span>
+                        <span class="timeline-label timeline-label-end">1868</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="factors-section">
+                <h3 class="section-title">Factors</h3>
+                <div class="factor-buttons">
+                    <button class="factor-btn" data-factor="merchant">
+                        <span class="factor-label">Earlier rise of merchant class</span>
+                    </button>
+                    <button class="factor-btn" data-factor="censorship">
+                        <span class="factor-label">Stricter censorship</span>
+                    </button>
+                    <button class="factor-btn" data-factor="samurai">
+                        <span class="factor-label">Softened samurai dominance</span>
+                    </button>
+                    <button class="factor-btn" data-factor="culture">
+                        <span class="factor-label">More open culture</span>
+                    </button>
+                    <button class="factor-btn" data-factor="instability">
+                        <span class="factor-label">Increased instability</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="active-factors" id="activeFactors">
+                <!-- Active factors will appear here -->
+            </div>
+        </aside>
+
+        <!-- RIGHT PANEL: Main Canvas & Particle Crest -->
+        <main class="right-panel">
+            <!-- Particle Crest (Upper Right) -->
+            <div class="particle-crest-container">
+                <canvas id="particleCrest"></canvas>
+            </div>
+
+            <!-- Main State Map -->
+            <div class="state-map-container">
+                <canvas id="stateMap"></canvas>
+            </div>
+
+            <!-- Parameter display (optional debug info) -->
+            <div class="parameter-display" id="paramDisplay"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

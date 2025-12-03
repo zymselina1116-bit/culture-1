@@ -1,0 +1,400 @@
+/*
+   FUSHIKAI / FUSHIKAGE-INSPIRED EDO AESTHETIC
+   Colors: Kachi-iro indigo, Edo paper beige, subtle accents
+   Minimal, calm, balanced, spacious
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@200;300;400&display=swap');
+
+:root {
+    /* Edo Color Palette */
+    --color-bg: #0F1A24;           /* Kachi-iro near-black indigo */
+    --color-line: #E5DCC4;         /* Edo paper beige */
+    --color-text: #E5DCC4;
+    --color-sumi: #2B2B2B;         /* Sumi-ink grey */
+    --color-beni: #B43A3A;         /* Beni-red (rare highlights) */
+    --color-aomidori: #6A8E7F;     /* Muted green */
+    --color-border: rgba(229, 220, 196, 0.15);
+
+    /* Typography */
+    --font-main: 'Noto Sans JP', sans-serif;
+    --font-weight-thin: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    font-weight: var(--font-weight-light);
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ===========================
+   LEFT PANEL: Timeline & Controls
+   =========================== */
+
+.left-panel {
+    width: 32%;
+    min-width: 320px;
+    max-width: 420px;
+    border-right: 1px solid var(--color-border);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    background: linear-gradient(to right, rgba(15, 26, 36, 0.95), rgba(15, 26, 36, 0.85));
+}
+
+.panel-header {
+    text-align: center;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: var(--font-weight-thin);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    color: var(--color-line);
+}
+
+.subtitle {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+}
+
+.year-display {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-thin);
+    letter-spacing: 0.08em;
+    color: var(--color-line);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Timeline Section */
+.timeline-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.timeline-container {
+    position: relative;
+    height: 100%;
+    width: 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.timeline-track {
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom,
+        rgba(229, 220, 196, 0.1),
+        rgba(229, 220, 196, 0.3),
+        rgba(229, 220, 196, 0.1)
+    );
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timeline-slider {
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+    width: 80px;
+    height: 100%;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--color-line);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(229, 220, 196, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-slider::-webkit-slider-thumb:hover {
+    background: var(--color-aomidori);
+    box-shadow: 0 0 0 6px rgba(106, 142, 127, 0.15);
+}
+
+.timeline-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--color-line);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(229, 220, 196, 0.1);
+    transition: all 0.3s ease;
+}
+
+.timeline-labels {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 1rem;
+}
+
+.timeline-label {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-light);
+    letter-spacing: 0.05em;
+    opacity: 0.4;
+}
+
+/* Milestones */
+.milestone {
+    position: absolute;
+    left: -40px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+.milestone-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-line);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(229, 220, 196, 0.3);
+}
+
+.milestone-label {
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-normal);
+    letter-spacing: 0.05em;
+    min-width: 35px;
+}
+
+.milestone-desc {
+    font-size: 0.6rem;
+    font-weight: var(--font-weight-light);
+    opacity: 0.6;
+    white-space: nowrap;
+}
+
+/* Factors Section */
+.factors-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.section-title {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-light);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 0.5rem;
+}
+
+.factor-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.factor-btn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-light);
+    letter-spacing: 0.05em;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.factor-btn::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(229, 220, 196, 0.05);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.factor-btn:hover {
+    border-color: var(--color-line);
+}
+
+.factor-btn:hover::before {
+    width: 100%;
+}
+
+.factor-btn.active {
+    border-color: var(--color-aomidori);
+    background: rgba(106, 142, 127, 0.08);
+}
+
+.factor-btn.active::after {
+    content: '●';
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-aomidori);
+    font-size: 0.6rem;
+}
+
+.factor-label {
+    position: relative;
+    z-index: 1;
+}
+
+/* Active Factors Display */
+.active-factors {
+    min-height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+
+.active-factor-tag {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(106, 142, 127, 0.12);
+    border: 1px solid rgba(106, 142, 127, 0.3);
+    border-radius: 2px;
+    color: var(--color-aomidori);
+    letter-spacing: 0.05em;
+}
+
+/* ===========================
+   RIGHT PANEL: Canvases
+   =========================== */
+
+.right-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Particle Crest (Upper Right Corner) */
+.particle-crest-container {
+    position: absolute;
+    top: 3rem;
+    right: 3rem;
+    width: 180px;
+    height: 180px;
+    z-index: 10;
+    opacity: 0.9;
+}
+
+#particleCrest {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Main State Map */
+.state-map-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#stateMap {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Parameter Display (Optional Debug) */
+.parameter-display {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-light);
+    opacity: 0.3;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+    pointer-events: none;
+}
+
+/* Smooth Transitions */
+canvas {
+    transition: opacity 0.8s ease;
+}
+
+/* Grain Texture Overlay (Optional - Subtle) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.02;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.5"/></svg>');
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .left-panel {
+        width: 35%;
+        min-width: 280px;
+        padding: 2rem 1.5rem;
+    }
+
+    .particle-crest-container {
+        width: 140px;
+        height: 140px;
+        top: 2rem;
+        right: 2rem;
+    }
+}
